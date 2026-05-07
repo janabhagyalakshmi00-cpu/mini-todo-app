@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> mini todo list </title>
+    </head>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            text-align: center;
+        }
+        h1{
+            color: #333;
+        }
+        input{
+            padding: 10px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button{
+            padding: 10px;
+            margin-left: 5px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #45a049;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li{
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            box-shadow: 0 0 5p rgba(0,0, 0,0,1);
+            cursor: pointer;
+        }
+    </style>
+    <body>
+        <h1>MY TODO LIST</h1>
+        <input type="text" id="taskinput" placeholder="enter a task">
+        <button onclick="addtask()">add</button>
+        <ul id="tasklist"></ul>
+        <script>
+            function addtask(){
+                let task=document.getElementById("taskinput").value;
+                if(task===""){
+                    alert("enter task!");
+                    return;
+                }
+                let li=document.createElement("li");
+                li.innerText=task;
+                document.getElementById("taskinput").value="";
+                li.onclick=function(){
+                    if(li.style.textDecoration==="line-through"){
+                        li.style.textDecoration="none";
+                    }
+                    else{
+                        li.style.textDecoration="line-through";
+                    }
+                };
+                let delbtn=document.createElement("button");
+                delbtn.innerText="delete";
+                delbtn.onclick=function(){
+                    event.stopPropagation();
+                    li.remove();
+                };
+                li.appendChild(delbtn);
+                document.getElementById("tasklist").appendChild(li);
+            }
+        </script>
+    </body>
+</html>
